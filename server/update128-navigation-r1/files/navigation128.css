@@ -1,0 +1,18 @@
+/* Scope to navigation; inherit the site's current palette and permission styles. */
+#navigation .nav128-search {box-sizing:border-box;width:100%;margin:4px 0 14px;padding:11px 12px;border:1px solid currentColor;border-radius:12px;background:transparent;color:inherit;font:inherit;font-size:14px}
+#navigation .nav128-search::placeholder {color:inherit;opacity:.7}
+#navigation .nav128-group {margin:0 0 7px;border:0;color:inherit}
+#navigation .nav128-heading {cursor:pointer;padding:12px 8px;font-size:14px;font-weight:700;line-height:1.7;list-style-position:inside;border-radius:10px}
+#navigation .nav128-heading:hover,#navigation .nav128-heading:focus-visible {background:color-mix(in srgb,currentColor 9%,transparent)}
+#navigation .nav128-group[open]>.nav128-heading {margin-bottom:4px;background:color-mix(in srgb,currentColor 7%,transparent)}
+#navigation .nav128-group>.nav-item {margin-inline:7px;font-size:14px}
+#navigation .nav128-search-miss {display:none!important}
+#navigation .nav128-group[hidden] {display:none!important}
+.nav128-workspace {display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 18px;padding:12px;border:1px solid color-mix(in srgb,currentColor 22%,transparent);border-radius:15px;color:inherit;background:transparent}
+.nav128-workspace-title {font-size:14px;margin-inline-end:6px}
+.nav128-workspace-link {display:block;text-decoration:none;color:inherit;border:1px solid color-mix(in srgb,currentColor 30%,transparent);border-radius:10px;padding:9px 12px;font-size:14px;line-height:1.5}
+.nav128-workspace-link[aria-current=page] {font-weight:800;background:color-mix(in srgb,currentColor 12%,transparent);border-color:currentColor}
+.nav128-workspace-link:focus-visible {outline:2px solid currentColor;outline-offset:3px}
+#manager-bottom45[data-navigation128] {grid-template-columns:repeat(5,minmax(0,1fr))}
+#manager-bottom45[data-navigation128]>.manager-bottom-item45 {justify-content:center;font-size:12px;min-height:48px;white-space:nowrap}
+@media(max-width:650px){.nav128-workspace{gap:6px;padding:9px}.nav128-workspace-title{width:100%}.nav128-workspace-link{font-size:12px;padding:9px}}

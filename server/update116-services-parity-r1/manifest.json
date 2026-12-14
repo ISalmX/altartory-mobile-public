@@ -1,0 +1,117 @@
+{
+  "files": {
+    "api.py": {
+      "before": [
+        "ae813f5c002f0cba7da7b747b0dce033ad705f24ba7a431e5299f053cc3c2916"
+      ],
+      "after": "97bd9cabd00370b1082ab14effcd8ab9ccc755f7428af0109ee26c887b1d838d"
+    },
+    "migrations/067-vehicle-identifiers115.sql": {
+      "before": [
+        null,
+        "21498206e8e5113fd943e541cff1ace48b3b73be3b537476e25d9256caefc1a8"
+      ],
+      "after": "21498206e8e5113fd943e541cff1ace48b3b73be3b537476e25d9256caefc1a8"
+    },
+    "services116.py": {
+      "before": [
+        null
+      ],
+      "after": "bb2b635549f603733ac50435e837e80ab8710ff0e2610b39b2ee735c74a333a3"
+    },
+    "static/index.html": {
+      "before": [
+        "7bce5f584be1c61dc0ab70f27a510b3b2bbdabbd0cb28d359f84a3075bc16e30",
+        "1a4e0f622d77ac9da3ffbc93a0d14a0c97002a9e4d9778cf5dcd4c9cac368426"
+      ],
+      "after": "5bf346b4a411851ca2876826e10d08ebf09f713f75e05c7a43c8f987e8980fb6"
+    },
+    "static/update11.js": {
+      "before": [
+        "3cce5f969faf0a8df29bc7b5b42f9544eeea7cd6333102b6a58a69bda9b0cc90",
+        "cad17e926b800b2d546306e5d05fbafa01a4d6584adf9eb2636fceacec9e7a97"
+      ],
+      "after": "cad17e926b800b2d546306e5d05fbafa01a4d6584adf9eb2636fceacec9e7a97"
+    },
+    "static/update116.css": {
+      "before": [
+        null
+      ],
+      "after": "43ecb86e37a8017ce1331f7db5d2a095f634e58720a8ee51132c729f2ab6d6be"
+    },
+    "static/update116.js": {
+      "before": [
+        null
+      ],
+      "after": "ef4cb6914b712ed2197bd46cdbf5642f4c90c6b69e6ce8ea8df2c2e49dd92ff0"
+    },
+    "static/update76.js": {
+      "before": [
+        "4e2abc7c4757e76b030e7e3432687909e42f1c1772d7c2e91f055c1cc55d6499",
+        "992daffa98fd44048cd9fae7b3189c5a1d00c97dd59c37483f2b3cb98aae5020"
+      ],
+      "after": "992daffa98fd44048cd9fae7b3189c5a1d00c97dd59c37483f2b3cb98aae5020"
+    },
+    "static/vendor116/LICENSE": {
+      "before": [
+        null
+      ],
+      "after": "53e8dc25862014e4324741ca18fbe3611e11d42ef69f59f86ea8c5389647d4cb"
+    },
+    "static/vendor116/images/layers-2x.png": {
+      "before": [
+        null
+      ],
+      "after": "066daca850d8ffbef007af00b06eac0015728dee279c51f3cb6c716df7c42edf"
+    },
+    "static/vendor116/images/layers.png": {
+      "before": [
+        null
+      ],
+      "after": "1dbbe9d028e292f36fcba8f8b3a28d5e8932754fc2215b9ac69e4cdecf5107c6"
+    },
+    "static/vendor116/images/marker-icon-2x.png": {
+      "before": [
+        null
+      ],
+      "after": "00179c4c1ee830d3a108412ae0d294f55776cfeb085c60129a39aa6fc4ae2528"
+    },
+    "static/vendor116/images/marker-icon.png": {
+      "before": [
+        null
+      ],
+      "after": "574c3a5cca85f4114085b6841596d62f00d7c892c7b03f28cbfa301deb1dc437"
+    },
+    "static/vendor116/images/marker-shadow.png": {
+      "before": [
+        null
+      ],
+      "after": "264f5c640339f042dd729062cfc04c17f8ea0f29882b538e3848ed8f10edb4da"
+    },
+    "static/vendor116/leaflet.css": {
+      "before": [
+        null
+      ],
+      "after": "a7837102824184820dfa198d1ebcd109ff6d0ff9a2672a074b9a1b4d147d04c6"
+    },
+    "static/vendor116/leaflet.js": {
+      "before": [
+        null
+      ],
+      "after": "db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a"
+    },
+    "vehicle_registry76.py": {
+      "before": [
+        "78ea8a73a40511dc0c00df09631ef1b9516d9ac37b6423f3b119a8c56f6b0b3e",
+        "aac13c1ae257621a85b3fd09dfaf93f7ba15a9fb713e6cf53dc99962663f27b7"
+      ],
+      "after": "aac13c1ae257621a85b3fd09dfaf93f7ba15a9fb713e6cf53dc99962663f27b7"
+    }
+  },
+  "guards": {
+    "accounting.py": "1a0682b54af15362bf45b1464d8ab821b4f969bf7252b2f69cf9fe3cf9f29841",
+    "mobile113.py": "a5ff9c91d82c88ceacb028baee034cdbca02416b15b672b62300be2457b64bbf",
+    "mobile_services113.py": "193bd5089ae5a339a60fdbf526b59a5321915c7f93ce2da5b8a755b1225a3649",
+    "migrations/066-mobile113.sql": "9343598502d43c11dcdea640cdd1ef8d4cb061c9397d8e23d584beaf30129f1b"
+  }
+}

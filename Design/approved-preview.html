@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تصاميم أولية لتطبيق الترتوري</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf1f4;color:#172832;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif}
+header{padding:34px 22px 24px;text-align:center;background:#10232e;color:white}
+header h1{margin:0 0 9px;font-size:27px}
+header p{margin:0;color:#b8c9d1;line-height:1.7;font-size:14px}
+main{max-width:1250px;margin:auto;padding:24px 18px 50px}
+.role{margin:0 0 38px}
+.rolehead{display:flex;align-items:center;gap:12px;margin:0 2px 15px}
+.rolehead .mark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;color:#fff;font-size:20px;font-weight:800}
+.rolehead h2{margin:0;font-size:21px}
+.rolehead p{margin:4px 0 0;color:#61727b;font-size:13px}
+.customer .mark{background:#169c83}.staff .mark{background:#e38c37}.admin .mark{background:#566dde}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(230px,1fr));gap:18px}
+.mock{background:#fff;border:1px solid #dce3e7;border-radius:22px;padding:13px;box-shadow:0 9px 28px #192c3810}
+.label{font-size:12px;font-weight:700;color:#637680;margin:1px 5px 10px}
+.phone{width:min(100%,290px);height:570px;margin:auto;border:6px solid #18232a;border-radius:34px;background:#f4f7f8;overflow:hidden;position:relative;box-shadow:0 10px 22px #10232e20}
+.customer .phone{background:#f4faf8}.staff .phone{background:#fbf8f3}.admin .phone{background:#f5f6fb}
+.status{height:27px;padding:6px 15px 0;display:flex;justify-content:space-between;font-size:10px;color:#5d6c73}
+.top{display:flex;align-items:center;justify-content:space-between;padding:10px 15px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px}
+.logo{width:30px;height:30px;border-radius:10px;background:#173744;color:#fff;display:grid;place-items:center}
+.customer .logo{background:#15967e}.staff .logo{background:#dd8b35}.admin .logo{background:#596bd6}
+.avatar{width:29px;height:29px;border-radius:50%;background:#e1e8eb;display:grid;place-items:center;font-size:12px}
+.page{padding:6px 14px 70px}
+.eyebrow{font-size:10px;color:#71828b;margin:4px 0}
+h3{font-size:19px;margin:2px 0 13px}
+.card{background:#fff;border:1px solid #e0e7e9;border-radius:16px;padding:13px;margin-bottom:10px}
+.customer .card{border-color:#d9ece6}.staff .card{border-color:#eee2d2}.admin .card{border-color:#dfe2f2}
+.hero{border:0;color:white;background:linear-gradient(135deg,#147e6e,#20b995);padding:16px;border-radius:18px;margin-bottom:11px}
+.staff .hero{background:linear-gradient(135deg,#9a5b1e,#e9a143)}
+.admin .hero{background:linear-gradient(135deg,#364794,#697ee5)}
+.hero small{opacity:.85;font-size:10px}
+.hero strong{display:block;font-size:25px;margin:8px 0 3px}
+.hero p{font-size:10px;opacity:.87;margin:0}
+.row{display:flex;align-items:center;gap:9px}
+.row+.row{margin-top:10px}
+.icon{flex:none;width:33px;height:33px;border-radius:11px;background:#edf3f4;display:grid;place-items:center;font-size:15px}
+.customer .icon{background:#e5f5f0}.staff .icon{background:#fbefdf}.admin .icon{background:#eaedfb}
+.grow{flex:1;min-width:0}
+.row b{display:block;font-size:11px}
+.row small{display:block;color:#72838b;font-size:9px;margin-top:4px}
+.pill{font-size:9px;border-radius:20px;padding:5px 8px;background:#e5f6ed;color:#26865a;white-space:nowrap}
+.pill.orange{background:#fff2da;color:#9b6713}
+.titleline{display:flex;justify-content:space-between;align-items:center;margin:13px 1px 8px}
+.titleline b{font-size:12px}
+.titleline span{font-size:9px;color:#168f7c}
+.staff .titleline span{color:#b66e22}.admin .titleline span{color:#5267ce}
+.metricgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.metric{background:#fff;border:1px solid #e2e8ea;border-radius:14px;padding:11px}
+.metric small{display:block;color:#71828b;font-size:9px}
+.metric b{display:block;font-size:18px;margin-top:6px}
+.metric em{font-size:9px;color:#72838b;font-style:normal}
+.tabs{position:absolute;bottom:0;right:0;left:0;height:54px;background:#fff;border-top:1px solid #e4e9eb;display:flex;justify-content:space-around;align-items:center}
+.tabs span{text-align:center;font-size:8px;color:#829198}
+.tabs b{display:block;font-size:16px;margin-bottom:2px;font-weight:500}
+.tabs .on{color:#14977e}
+.staff .tabs .on{color:#cc7c28}.admin .tabs .on{color:#5369d5}
+.btn{width:100%;border:0;border-radius:12px;padding:11px 9px;background:#15977f;color:#fff;font-weight:800;font-size:11px;margin-top:8px}
+.staff .btn{background:#d98932}.admin .btn{background:#596fdb}
+.btn.light{background:#e7f5f1;color:#15715f}
+.staff .btn.light{background:#fbefdf;color:#9d601d}.admin .btn.light{background:#e9ecfb;color:#4d5fbd}
+.bar{height:8px;background:#e3ebed;border-radius:9px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;width:64%;background:#1ab18d;border-radius:9px}
+.staff .bar i{background:#e2a04d}.admin .bar i{background:#6178e4}
+.amount{font-size:23px;font-weight:800}
+.mini{font-size:9px;color:#71828b;line-height:1.6}
+.input{border:1px solid #dce4e7;border-radius:11px;background:white;padding:10px;color:#829198;font-size:10px;margin:7px 0}
+.listitem{border-bottom:1px solid #edf0f1;padding:9px 0;display:flex;justify-content:space-between;gap:5px;font-size:10px}
+.listitem:last-child{border:0}
+.good{color:#218c64;font-weight:700}.warn{color:#b87522;font-weight:700}
+.note{background:#fff;border:1px solid #dce4e7;border-radius:17px;padding:16px;margin-top:22px}
+.note b{display:block;margin-bottom:6px}
+.note p{font-size:13px;color:#61727b;line-height:1.75;margin:0}
+@media(max-width:850px){.gallery{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){header h1{font-size:22px}.gallery{grid-template-columns:1fr}.phone{height:570px}.rolehead h2{font-size:18px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>تصوّر تطبيق الترتوري EV</h1>
+  <p>ثلاث واجهات منفصلة حسب نوع الحساب · هذه معاينات للشكل قبل تنفيذ التطبيق</p>
+</header>
+<main>
+
+<section class="role customer">
+  <div class="rolehead"><div class="mark">👤</div><div><h2>واجهة الزبون</h2><p>الشحن، الجلسات، الرصيد والفواتير</p></div></div>
+  <div class="gallery">
+    <article class="mock"><div class="label">١ · الرئيسية واختيار الشاحن</div><div class="phone">
+      <div class="status"><span>٩:٤١</span><span>●●●　◉　▰</span></div>
+      <div class="top"><div class="brand"><div class="logo">T</div>الترتوري EV</div><div class="avatar">م</div></div>
+      <div class="page"><div class="eyebrow">أهلًا محمد 👋</div><h3>وين بدك تشحن؟</h3>
+        <div class="hero"><small>محطة الترتوري · عمّان</small><strong>متاحة الآن</strong><p>شواحن سريعة · مفتوحة ٢٤ ساعة</p></div>
+        <div class="card"><div class="row"><div class="icon">📍</div><div class="grow"><b>المحطة الرئيسية</b><small>قريبة منك · ١٤ شاحنًا</small></div><span class="pill">مفتوحة</span></div><button class="btn">ابدأ الشحن</button></div>
+        <div class="titleline"><b>الشواحن المتاحة</b><span>عرض الكل ←</span></div>
+        <div class="card"><div class="row"><div class="icon">⚡</div><div class="grow"><b>أبيض 13 و14</b><small>CCS2 · حتى 180 kW</small></div><span class="pill">متاح</span></div></div>
+        <div class="card"><div class="row"><div class="icon">⚡</div><div class="grow"><b>أسود داخلي</b><small>CCS2 · حتى 180 kW</small></div><span class="pill orange">فرد واحد متاح</span></div></div>
+      </div><div class="tabs"><span class="on"><b>⌂</b>الرئيسية</span><span><b>▦</b>محطاتي</span><span><b>▤</b>الفواتير</span><span><b>◎</b>حسابي</span></div>
+    </div></article>
+
+    <article class="mock"><div class="label">٢ · جلسة الشحن المباشرة</div><div class="phone">
+      <div class="status"><span>٩:٤١</span><span>●●●　◉　▰</span></div>
+      <div class="top"><div class="brand"><div class="logo">T</div>جلسة الشحن</div><div class="avatar">⋯</div></div>
+      <div class="page"><div class="eyebrow">أبيض 13 و14 · الفرد 13</div><h3>سيارتك تشحن الآن</h3>
+        <div class="hero" style="text-align:center"><small>الطاقة المضافة</small><strong style="font-size:38px">18.42 <small>kWh</small></strong><p>بدأت الجلسة ١٠:٢٤ م</p></div>
+        <div class="card"><div class="titleline" style="margin-top:0"><b>نسبة شحن السيارة</b><b>٦٣٪</b></div><div class="bar"><i style="width:63%"></i></div><div class="mini">قدرة الشحن الحالية <b>27.2 kW</b></div></div>
+        <div class="metricgrid"><div class="metric"><small>التكلفة الحالية</small><b>3.50 <em>د.أ</em></b></div><div class="metric"><small>مدة الجلسة</small><b>٢٢ <em>دقيقة</em></b></div></div>
+        <div class="card" style="margin-top:10px"><div class="row"><div class="icon">🌡</div><div class="grow"><b>حرارة الشاحن</b><small>تظهر إذا أرسل الشاحن قراءة</small></div><b>24°</b></div></div>
+        <button class="btn" style="background:#d94f4f">إنهاء جلسة الشحن</button>
+        <p class="mini" style="text-align:center">تأكيد إضافي قبل إنهاء الجلسة</p>
+      </div><div class="tabs"><span><b>⌂</b>الرئيسية</span><span class="on"><b>▦</b>محطاتي</span><span><b>▤</b>الفواتير</span><span><b>◎</b>حسابي</span></div>
+    </div></article>
+
+    <article class="mock"><div class="label">٣ · الرصيد والفواتير</div><div class="phone">
+      <div class="status"><span>٩:٤١</span><span>●●●　◉　▰</span></div>
+      <div class="top"><div class="brand"><div class="logo">T</div>حسابي</div><div class="avatar">م</div></div>
+      <div class="page"><div class="eyebrow">حساب الزبون</div><h3>رصيدي ونقاطي</h3>
+        <div class="hero"><small>رصيد المحفظة</small><strong>5.08 <small>د.أ</small></strong><p>رصيدك جاهز للاستخدام في الشحن</p></div>
+        <div class="card"><div class="row"><div class="icon">★</div><div class="grow"><b>نقاط المكافآت</b><small>تُضاف حسب سياسة النقاط</small></div><b style="color:#15977e">179.16</b></div></div>
+        <div class="titleline"><b>آخر الفواتير</b><span>كل الفواتير ←</span></div>
+        <div class="card"><div class="listitem"><span><b>فاتورة شحن · 17 أكتوبر</b><br><small class="mini">جلسة أبيض 13 و14</small></span><b>4.00 د.أ</b></div>
+        <div class="listitem"><span><b>فاتورة شحن · 16 أكتوبر</b><br><small class="mini">جلسة مكتملة</small></span><b>2.85 د.أ</b></div></div>
+        <div class="card"><div class="row"><div class="icon">＋</div><div class="grow"><b>اشحن رصيدك</b><small>اختر طريقة الدفع المناسبة</small></div></div><button class="btn">إضافة رصيد</button></div>
+      </div><div class="tabs"><span><b>⌂</b>الرئيسية</span><span><b>▦</b>محطاتي</span><span class="on"><b>▤</b>الفواتير</span><span><b>◎</b>حسابي</span></div>
+    </div></article>
+  </div>
+</section>
+
+<section class="role staff">
+  <div class="rolehead"><div class="mark">🧑‍🔧</div><div><h2>واجهة الموظف</h2><p>شغل يومي سريع وواضح، بدون إعدادات الإدارة</p></div></div>
+  <div class="gallery">
+    <article class="mock"><div class="label">٤ · لوحة الموظف والشفت</div><div class="phone">
+      <div class="status"><span>٩:٤١</span><span>●●●　◉　▰</span></div>
+      <div class="top"><div class="brand"><div class="logo">T</div>الترتوري · الموظف</div><div class="avatar">ع</div></div>
+      <div class="page"><div class="eyebrow">مساء الخير، عمر</div><h3>ملخص شفتك</h3>
+        <div class="hero"><small>إجمالي مبيعات الشفت</small><strong>60.00 <small>د.أ</small></strong><p>بدأ الشفت ٤:٠٠ م · مستمر</p></div>
+        <div class="metricgrid"><div class="metric"><small>شحن سيارات</small><b>50.00 <em>د.أ</em></b></div><div class="metric"><small>شحن أرصدة زبائن</small><b>10.00 <em>د.أ</em></b></div></div>
+        <div class="titleline"><b>عمليات الشفت</b><span>التفاصيل ←</span></div>
+        <div class="card"><div class="row"><div class="icon">⚡</div><div class="grow"><b>جلسات شحن اليوم</b><small>8 جلسات مكتملة</small></div><b>50.00</b></div></div>
+        <div class="card"><div class="row"><div class="icon">＋</div><div class="grow"><b>شحن أرصدة الزبائن</b><small>4 عمليات · إجمالي هذا الشفت</small></div><b>10.00</b></div></div>
+        <button class="btn">إغلاق الشفت</button><p class="mini" style="text-align:center">يراجع النظام المبالغ قبل التأكيد</p>
+      </div><div class="tabs"><span class="on"><b>⌂</b>الشفت</span><span><b>⚡</b>الجلسات</span><span><b>＋</b>الرصيد</span><span><b>☰</b>المزيد</span></div>
+    </div></article>
+
+    <article class="mock"><div class="label">٥ · متابعة الجلسات في الساحة</div><div class="phone">
+      <div class="status"><span>٩:٤١</span><span>●●●　◉　▰</span></div>
+      <div class="top"><div class="brand"><div class="logo">T</div>الجلسات</div><div class="avatar">⌕</div></div>
+      <div class="page"><div class="eyebrow">الشفت الحالي · ٣ جلسات</div><h3>الجلسات النشطة</h3>
+        <div class="card"><div class="row"><div class="icon">⚡</div><div class="grow"><b>أبيض 13 و14 · فرد 13</b><small>بدأت ١٠:٢٤ م · محمد خالد</small></div><span class="pill orange">يشحن</span></div><div class="listitem"><span class="mini">القدرة الحالية</span><b>27.2 kW</b></div><div class="listitem"><span class="mini">حرارة الشاحن</span><b>24°</b></div><button class="btn light">عرض تفاصيل الجلسة</button></div>
+        <div class="card"><div class="row"><div class="icon">⚡</div><div class="grow"><b>أسود داخلي · فرد 1</b><small>بدأت ١٠:٣٥ م</small></div><span class="pill orange">يشحن</span></div><div class="listitem"><span class="mini">القدرة الحالية</span><b>18.4 kW</b></div></div>
+        <div class="card"><div class="row"><div class="icon">⚡</div><div class="grow"><b>أسود 1 و2 · فرد 2</b><small>بدأت ١٠:٤١ م</small></div><span class="pill orange">يشحن</span></div></div>
+        <button class="btn">تسجيل ملاحظة للشفت</button>
+      </div><div class="tabs"><span><b>⌂</b>الشفت</span><span class="on"><b>⚡</b>الجلسات</span><span><b>＋</b>الرصيد</span><span><b>☰</b>المزيد</span></div>
+    </div></article>
+
+    <article class="mock"><div class="label">٦ · شحن رصيد زبون</div><div class="phone">
+      <div class="status"><span>٩:٤١</span><span>●●●　◉　▰</span></div>
+      <div class="top"><div class="brand"><div class="logo">T</div>شحن رصيد</div><div class="avatar">‹</div></div>
+      <div class="page"><div class="eyebrow">عملية جديدة</div><h3>إضافة رصيد لزبون</h3>
+        <div class="card"><b style="font-size:11px">ابحث عن الزبون</b><div class="input">الاسم أو رقم الهاتف</div><div class="row"><div class="avatar">م</div><div class="grow"><b>محمد خالد خميس الجعفري</b><small>+962 79 ••• ••47</small></div><span class="pill">محدد</span></div></div>
+        <div class="card"><b style="font-size:11px">مبلغ الشحن</b><div class="input" style="font-size:18px;font-weight:800;color:#253944">10.00 د.أ</div><div class="mini">اختر طريقة الدفع التي استلمتها من الزبون</div><div class="filter"><button class="selected">نقدًا</button><button>بطاقة</button><button>CliQ</button></div></div>
+        <div class="card"><div class="listitem"><span>الرصيد الحالي</span><b>5.08 د.أ</b></div><div class="listitem"><span>الرصيد بعد الإضافة</span><b class="good">15.08 د.أ</b></div></div>
+        <button class="btn">تأكيد شحن الرصيد</button><p class="mini" style="text-align:center">سيظهر المبلغ ضمن إجمالي شحن الأرصدة في شفتك</p>
+      </div><div class="tabs"><span><b>⌂</b>الشفت</span><span><b>⚡</b>الجلسات</span><span class="on"><b>＋</b>الرصيد</span><span><b>☰</b>المزيد</span></div>
+    </div></article>
+  </div>
+</section>
+
+<section class="role admin">
+  <div class="rolehead"><div class="mark">⚙</div><div><h2>واجهة المدير / الأدمن</h2><p>المراقبة، إدارة الشواحن، التحكم والصلاحيات</p></div></div>
+  <div class="gallery">
+    <article class="mock"><div class="label">٧ · نظرة عامة للمحطة</div><div class="phone">
+      <div class="status"><span>٩:٤١</span><span>●●●　◉　▰</span></div>
+      <div class="top"><div class="brand"><div class="logo">T</div>مركز الإدارة</div><div class="avatar">⚙</div></div>
+      <div class="page"><div class="eyebrow">مراقبة مباشرة · تحديث قبل لحظات</div><h3>المحطة كاملة</h3>
+        <div class="hero"><small>إجمالي قدرة الشحن الآن</small><strong>86.6 <small>kW</small></strong><p>حد المحطة الاحتياطي 100 A على L1</p></div>
+        <div class="metricgrid"><div class="metric"><small>الشواحن المتصلة</small><b>14 <em>/ 14</em></b></div><div class="metric"><small>الجلسات النشطة</small><b>3</b></div><div class="metric"><small>تنبيهات حرجة</small><b class="good">0</b></div><div class="metric"><small>قدرة المحطة اليوم</small><b>155.7 <em>kW</em></b></div></div>
+        <div class="titleline"><b>حالة الماكينات</b><span>كل الشواحن ←</span></div>
+        <div class="card"><div class="row"><div class="icon">⚡</div><div class="grow"><b>أسود داخلي</b><small>فرد 1 يشحن · فرد 2 متاح</small></div><span class="pill">متصل</span></div></div>
+        <div class="card"><div class="row"><div class="icon">⚡</div><div class="grow"><b>أبيض داخلي</b><small>الفردان متاحان</small></div><span class="pill">متصل</span></div></div>
+      </div><div class="tabs"><span class="on"><b>▦</b>المراقبة</span><span><b>⚡</b>الشواحن</span><span><b>◉</b>التحكم</span><span><b>☰</b>الإدارة</span></div>
+    </div></article>
+
+    <article class="mock"><div class="label">٨ · الشواحن والتحكم بالطوارئ</div><div class="phone">
+      <div class="status"><span>٩:٤١</span><span>●●●　◉　▰</span></div>
+      <div class="top"><div class="brand"><div class="logo">T</div>إدارة الشواحن</div><div class="avatar">⌕</div></div>
+      <div class="page"><div class="eyebrow">إدارة وتحكم المحطة</div><h3>الشواحن والطوارئ</h3>
+        <div class="card"><div class="row"><div class="icon">⚡</div><div class="grow"><b>أسود داخلي</b><small>متصل · حد كامل 180 kW</small></div><span class="pill">طبيعي</span></div><div class="listitem"><span>قدرة الشحن الحالية</span><b>18.4 kW</b></div><button class="btn light">إعدادات الماكينة</button></div>
+        <div class="card"><div class="row"><div class="icon">⛑</div><div class="grow"><b>التحكم الطارئ بالأحمال</b><small>النظام متوقف حاليًا</small></div><span class="pill">مطفأ</span></div><div class="mini" style="margin-top:8px">الحد الاحتياطي · 100 A · الفاز L1</div><button class="btn">تشغيل مراقبة الطوارئ</button><button class="btn light">إعادة الشواحن للوضع الطبيعي</button></div>
+        <div class="card"><div class="row"><div class="icon">!</div><div class="grow"><b>إجراء الإيقاف الأخير</b><small>يحتاج تأكيد المدير قبل إرسال الأمر</small></div></div></div>
+        <p class="mini" style="text-align:center">تظهر إجراءات التحكم للمدير المخوّل فقط</p>
+      </div><div class="tabs"><span><b>▦</b>المراقبة</span><span class="on"><b>⚡</b>الشواحن</span><span><b>◉</b>التحكم</span><span><b>☰</b>الإدارة</span></div>
+    </div></article>
+
+    <article class="mock"><div class="label">٩ · إدارة الموظفين والنقاط</div><div class="phone">
+      <div class="status"><span>٩:٤١</span><span>●●●　◉　▰</span></div>
+      <div class="top"><div class="brand"><div class="logo">T</div>إدارة المحطة</div><div class="avatar">⚙</div></div>
+      <div class="page"><div class="eyebrow">صلاحيات وعمليات مالية</div><h3>الإدارة والحسابات</h3>
+        <div class="card"><div class="titleline" style="margin-top:0"><b>إدارة الموظفين</b><span>عرض الكل ←</span></div><div class="row"><div class="avatar">ع</div><div class="grow"><b>عمر الترتوري</b><small>موظف · شفت مسائي</small></div><span class="pill">نشط</span></div><div class="row"><div class="avatar">س</div><div class="grow"><b>سالم أيمن</b><small>مدير · كل الصلاحيات</small></div><span class="pill">مدير</span></div><button class="btn light">إدارة الصلاحيات</button></div>
+        <div class="card"><div class="titleline" style="margin-top:0"><b>نقاط الزبائن</b><span>فتح الإدارة ←</span></div><div class="row"><div class="icon">★</div><div class="grow"><b>بحث وإدارة النقاط</b><small>إضافة أو خصم مع تسجيل السبب</small></div></div><button class="btn">فتح صفحة النقاط</button></div>
+        <div class="card"><div class="titleline" style="margin-top:0"><b>سجل تدقيق الإدارة</b><span>السجل الكامل ←</span></div><div class="listitem"><span class="mini">تعديل قدرة شاحن · أسود داخلي</span><b>اليوم 10:42 م</b></div><div class="listitem"><span class="mini">تسوية نقاط عميل</span><b>اليوم 8:11 م</b></div></div>
+      </div><div class="tabs"><span><b>▦</b>المراقبة</span><span><b>⚡</b>الشواحن</span><span><b>◉</b>التحكم</span><span class="on"><b>☰</b>الإدارة</span></div>
+    </div></article>
+  </div>
+</section>
+
+<div class="note">
+  <b>كيف نمشي قبل البرمجة؟</b>
+  <p>هذه ٩ شاشات شكلية: ٣ للزبون، ٣ للموظف، و٣ للمدير. الأرقام أمثلة للتصميم وليست بيانات مباشرة من محطتك. بعد ما تعتمد الشكل والمحتوى، نحدد لكل دور الصفحات والأزرار التي يحتاجها، ثم نبدأ بناء تطبيق iPhone أصلي SwiftUI متصل بنفس نظام الموقع. أي أمر حساس مثل إيقاف جلسة أو تعديل قدرة يحتاج صلاحية وتأكيد واضح.</p>
+</div>
+</main>
+</body>
+</html>

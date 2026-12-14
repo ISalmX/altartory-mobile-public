@@ -1,0 +1,22 @@
+const assert=require('node:assert/strict'),fs=require('fs'),{JSDOM}=require(process.env.JSDOM116_MODULE || '/tmp/parity116-node/node_modules/jsdom');
+const dom=new JSDOM('<dialog id="modal"><div id="body"></div></dialog><div id="customer-home43"><nav class="c43-nav"></nav></div>',{url:'https://testserver/',runScripts:'outside-only',pretendToBeVisual:true});
+const w=dom.window,requests=[],errors=[];let fail=false,replyRows=[];
+w.fetch=async()=>({status:200,ok:true,json:async()=>({})});w.toast=s=>errors.push(s);w.confirm=()=>true;w.customerUser={role:'customer'};w.user=null;w.pages={};w.renderers={};w.dialog=(title,node)=>{w.document.querySelector('#body').replaceChildren(node);w.document.querySelector('#modal').open=true;};
+w.api=async(path,method='GET',body)=>{requests.push({path,method,body});if(path==='/customer/portal')return {vehicles:[{id:9,plate_number:'11-1234'}],chargers:[]};if(path==='/customer/mobile/requests'&&method==='POST'){if(fail)throw Error('network uncertain');return body;}if(path.startsWith('/customer/mobile/requests'))return replyRows;if(path.startsWith('/staff/service-center116'))return {items:[{id:'fixed',kind:'help',full_name:'Customer',message:'Need help',status:'new'}],total:1};return [];};
+let onMapClick;w.L={map:()=>{const m={setView(){return m},on(name,fn){if(name==='click')onMapClick=fn},getCenter:()=>({lat:31.95,lng:35.91}),invalidateSize(){},remove(){}};return m;},tileLayer:()=>({addTo(){return this},on(){}}),divIcon:()=>({}),marker:()=>({addTo(){return this},on(){},setLatLng(){},getLatLng:()=>({lat:31.95,lng:35.91})})};
+w.eval(fs.readFileSync(__dirname+'/files/static/update116.js','utf8'));
+const settle=()=>new Promise(r=>setTimeout(r,35)),btn=t=>[...w.document.querySelectorAll('button')].find(b=>b.textContent===t),click=async t=>{assert(btn(t),'Missing button '+t);btn(t).click();await settle();};
+(async()=>{
+ w.evParity116.customerMenu();await click('إنقاذ وشحن متنقل');
+ const root=w.document.querySelector('.service116');root.querySelector('select').value='9';root.querySelector('textarea').value='Need mobile charging';
+ await click('إرسال الطلب');assert.equal(requests.filter(r=>r.method==='POST').length,0);
+ onMapClick({latlng:{lat:31.96,lng:35.92}});await click('تأكيد موقع السيارة');
+ onMapClick({latlng:{lat:31.97,lng:35.93}});await click('إرسال الطلب');assert.equal(requests.filter(r=>r.method==='POST').length,0,'Moving pin must invalidate confirmation');
+ await click('تأكيد موقع السيارة');fail=true;await click('إرسال الطلب');const first=requests.find(r=>r.method==='POST');assert.equal(first.body.latitude,31.97);assert.equal(first.body.vehicle_id,9);
+ await click('إرسال الطلب');assert.equal(requests.filter(r=>r.method==='POST')[1].body.request_id,first.body.request_id,'Uncertain retry keeps same idempotency key');
+ fail=false;await click('إرسال الطلب');assert.equal(requests.filter(r=>r.method==='POST').at(-1).body.request_id,first.body.request_id);
+ assert.equal(w.evParity116.scrub('/customer/mobile/sessions/501/detail?secret=pass'),'/customer/mobile/sessions/:id/detail');
+ assert.equal(w.evParity116.scrub('/customer/coupons116/private-uuid/qr.svg'),'/customer/coupons116/:id/qr.svg');
+ w.evParity116.staffMenu();await click('الإنقاذ والمساعدة والتقييمات');const status=[...w.document.querySelectorAll('select')].at(-1);assert.deepEqual([...status.options].map(x=>x.value),['in_progress','resolved','rejected']);
+ assert(!requests.some(x=>/\/start|\/stop|\/control/.test(x.path)));console.log('PASS: rescue confirmation/moved pin, UUID retries, customer vehicle binding, staff statuses and private logs');process.exit(0);
+})().catch(e=>{console.error(e);dom.window.close();process.exitCode=1});

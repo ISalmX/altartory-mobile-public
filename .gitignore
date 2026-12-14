@@ -1,0 +1,20 @@
+build/
+__pycache__/
+*.pyc
+.DS_Store
+xcuserdata/
+*.p12
+*.mobileprovision
+.env
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+
+# App-signing material is never committed
+android/signing/
+*.jks
+*.keystore
+*.p8
+*.p12
+*.mobileprovision

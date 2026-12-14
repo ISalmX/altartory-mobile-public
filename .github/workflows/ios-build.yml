@@ -1,0 +1,141 @@
+name: Build iPhone app
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - codex/native-role-screens-preview
+      - codex/navigation128
+permissions:
+  contents: read
+jobs:
+  build:
+    needs: backend
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - name: Validate source bundle
+        run: python3 tools/validate_bundle.py
+      - name: Verify native data formatting and merging
+        run: python3 tools/verify_native_data.py
+      - name: Verify native service contracts and typed forms
+        run: python3 tools/verify_native_services.py
+      - name: Verify refresh cancellation and snapshot races
+        run: python3 tools/verify_refresh.py
+      - name: Verify registration policy and branded role navigation
+        run: python3 tools/verify_registration.py
+      - name: Verify session durations and notification transitions
+        run: python3 tools/verify_review.py
+      - name: Verify sideload names and private diagnostics
+        run: |
+          python3 tools/verify_sideload_names113.py
+          python3 tools/verify_diagnostics114.py
+      - name: Verify customer experience integrations
+        run: python3 tools/verify_experience113.py
+      - name: Verify glass presentation preserves operational contracts
+        run: python3 tools/verify_glass117.py
+      - name: Verify nonblocking diagnostics and bounded persistence
+        run: python3 tools/verify_performance119.py
+      - name: Verify independent fleet membership and manager history
+        run: python3 tools/verify_fleet121.py
+      - name: Verify embedded official invoice resources
+        run: python3 tools/verify_invoice122.py
+      - name: Verify retired rescue entry points and retained station help
+        run: python3 tools/verify_retirement125.py
+      - name: Verify category policy forms and alert freshness
+        run: python3 tools/verify_policy126.py
+      - name: Verify navigation coverage, role gates and unchanged charging contracts
+        run: python3 tools/verify_navigation128.py
+      - name: Verify website and native credit/accountant parity
+        run: python3 tools/verify_parity135.py
+      - name: Verify live telemetry and account-scoped confirmed stop controls
+        run: python3 tools/verify_live139.py
+      - name: Build unsigned iPhone application
+        run: |
+          xcodebuild -version
+          xcodebuild -quiet -project AlTartoryEV.xcodeproj -scheme AlTartoryEV -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build/Device CODE_SIGNING_ALLOWED=NO build
+          mkdir -p build/package/Payload
+          cp -R build/Device/Build/Products/Release-iphoneos/AlTartoryEV.app build/package/Payload/
+          cd build/package
+          zip -qr ../AlTartoryEV-unsigned.ipa Payload
+      - name: Capture actual native design previews
+        run: bash tools/capture_native_previews.sh
+      - name: Upload actual iPhone preview screenshots
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: AlTartoryEV-native-screenshots
+          path: build/previews/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Upload unsigned IPA (requires local signing)
+        uses: actions/upload-artifact@v6
+        with:
+          name: AlTartoryEV-unsigned-iphone
+          path: build/AlTartoryEV-unsigned.ipa
+          retention-days: 7
+          if-no-files-found: error
+
+
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: isolated_test_only
+          POSTGRES_DB: mobile_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install isolated backend test dependencies
+        run: python3 -m pip install 'fastapi==0.115.12' 'psycopg[binary]==3.2.10' 'qrcode==8.2' 'httpx==0.28.1'
+      - name: Test advisory queue gate and payload
+        run: python3 -m unittest discover -s server/update113-mobile-experience-r1 -p test_update113.py -v
+      - name: Test real PostgreSQL requests, reports and concurrent coupon redemption
+        env:
+          TEST_DATABASE_URL: postgresql://postgres:isolated_test_only@localhost:5432/mobile_test
+        run: python3 -m unittest discover -s server-tests -p test_services113_postgres.py -v
+
+      - name: Test identifier ownership, active-session conflicts and real MAC card transactions
+        env:
+          TEST_DATABASE_URL: postgresql://postgres:isolated_test_only@localhost:5432/mobile_test
+        run: python3 -m unittest discover -s server-tests -p test_vehicle115_postgres.py -v
+      - name: Test parity payload, rollback, roles and shared service records
+        env:
+          TEST_DATABASE_URL: postgresql://postgres:isolated_test_only@localhost:5432/mobile_test
+        run: |
+          python3 -m unittest discover -s server/update116-services-parity-r1 -p test_update116.py -v
+          python3 -m unittest discover -s server-tests -p test_services116_postgres.py -v
+      - name: Test web rescue map confirmation and retry privacy
+        run: |
+          npm install --prefix /tmp/parity116-node jsdom@26.1.0
+          node server/update116-services-parity-r1/test_frontend116.cjs
+
+
+      - name: Test category limits and low-current state machine
+        run: python3 -m unittest discover -s server/update126-category-controls-r1 -p test_core126.py -v
+      - name: Test category policy on isolated PostgreSQL
+        env:
+          EV09_ISOLATED_TESTS: '1'
+          TEST_DATABASE_URL: postgresql://postgres:isolated_test_only@127.0.0.1:5432/mobile_test
+        run: python3 -m unittest discover -s server/update126-category-controls-r1 -p test_postgres126.py -v
+      - name: Test actual category policy web forms
+        run: node server/update126-category-controls-r1/test_frontend126.cjs
+
+
+      - name: Test navigation permissions, deep links and additive installer rollback
+        env:
+          JSDOM_PATH: /tmp/parity116-node/node_modules/jsdom
+        run: |
+          python3 -m unittest discover -s server/update128-navigation-r1 -p test_install128.py -v
+          node server/update128-navigation-r1/test_frontend128.cjs
+
+

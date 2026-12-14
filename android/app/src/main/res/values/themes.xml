@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.AlTartory" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:statusBarColor">#FBF4EC</item>
+        <item name="android:navigationBarColor">#FBF4EC</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowBackground">#FBF4EC</item>
+    </style>
+</resources>
